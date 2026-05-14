@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="title-bar">
+    <div class="drag-region"></div>
+    <div class="window-controls">
+      <button class="control-btn minimize" id="minimizeBtn">─</button>
+      <button class="control-btn close" id="closeBtn">✕</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="pomodoro">专注</button>
+      <button class="mode-btn" data-mode="shortBreak">短休息</button>
+      <button class="mode-btn" data-mode="longBreak">长休息</button>
+    </div>
+
+    <div class="timer-ring">
+      <svg viewBox="0 0 220 220">
+        <circle class="progress-bg" cx="110" cy="110" r="100" />
+        <circle class="progress" cx="110" cy="110" r="100"
+          stroke-dasharray="628.32"
+          stroke-dashoffset="0" />
+      </svg>
+      <div class="timer-text">
+        <span id="timerDisplay">25:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn primary" id="startBtn">开始</button>
+      <button class="control-btn secondary" id="resetBtn">重置</button>
+    </div>
+
+    <div class="stats">
+      <span id="sessionCount">今日完成: 0 个</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
